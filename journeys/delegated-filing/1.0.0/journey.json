@@ -39,6 +39,14 @@
       "kind": "external",
       "target": "accountant-handoff",
       "basis": "Manual handoff to an accountant; acknowledgement is recorded outside this service."
+    },
+    "dispatch-filing": {
+      "kind": "flow",
+      "target": "dispatch-filing"
+    },
+    "case-timeline": {
+      "kind": "projection",
+      "target": "case-timeline"
     }
   },
   "steps": [
@@ -96,6 +104,12 @@
           "outcome": "revoke-authority-complete",
           "requires": [],
           "to": "revoked"
+        },
+        {
+          "via": "dispatch-filing",
+          "outcome": "dispatch-filing-complete",
+          "requires": [],
+          "to": "dispatched"
         }
       ]
     },
@@ -122,12 +136,31 @@
       ],
       "human": true,
       "owner": "accountant"
+    },
+    {
+      "id": "dispatched",
+      "exits": [
+        {
+          "via": "case-timeline",
+          "outcome": "case-timeline-complete",
+          "requires": [],
+          "to": "timeline-updated"
+        }
+      ]
     }
   ],
   "terminals": {
-    "handed-off": "Handed off; external filing acceptance is not established."
+    "handed-off": "Handed off; external filing acceptance is not established.",
+    "timeline-updated": "The accepted filing is projected to the case timeline."
   },
-  "deliveryClaims": [],
+  "deliveryClaims": [
+    {
+      "from": "dispatch-filing",
+      "to": "case-timeline",
+      "topic": "sst.filing.lifecycle",
+      "required": true
+    }
+  ],
   "scenarios": [
     {
       "id": "S1",

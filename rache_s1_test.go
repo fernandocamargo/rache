@@ -13,10 +13,12 @@ import (
 	"github.com/everything-dies/mechanization-takes-command/platform/postgres"
 	"github.com/everything-dies/mechanization-takes-command/platform/storetest"
 	"github.com/fernandocamargo/rache/service"
+	"github.com/riverqueue/river"
 	"os"
 	"os/exec"
 	"reflect"
 	"testing"
+	"time"
 
 	showaso "github.com/fernandocamargo/rache/features/show-aso"
 	clinical "github.com/fernandocamargo/rache/features/show-clinical-record"
@@ -81,7 +83,9 @@ func TestScenarioS1AuthorityRevocationAndClassification(t *testing.T) {
 	if err := agents.Upsert(ctx, platform.AgentCredentials{ID: "bot-01", OwnerID: "owner-01", Tenant: "s1", Roles: []string{"physician", "operator"}, Grants: grants, Active: true}); err != nil {
 		t.Fatal(err)
 	}
-	svc, err := service.NewService(platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: fake.NewClock(), Logger: &fake.Logger{}, Tokens: identities, Agents: agents, AccessAuditor: postgres.NewAccessAuditor(pool)})
+	deps := platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: fake.NewControlledClock(), Logger: &fake.Logger{}, Tokens: identities, Agents: agents, AccessAuditor: postgres.NewAccessAuditor(pool), Queue: &fake.Queue{Topics: map[string]bool{"sst.filing.lifecycle": true}}, Flows: postgres.Flows{}, Jobs: postgres.NewWorkerJobs(pool, river.Config{TestOnly: true, LeaderElectionDisabled: true}), Schedules: postgres.NewScheduleStore(pool), Deployment: platform.Deployment{Region: "one", Intervals: map[string]time.Duration{"dispatch-filing.sweep": time.Hour, "dispatch-filing.poll": time.Hour}}}
+	deps.Tenants = postgres.NewTenants(pool, deps.Deployment)
+	svc, err := service.NewService(deps)
 	if err != nil {
 		t.Fatal(err)
 	}
