@@ -1,0 +1,25 @@
+rache_flow_test.go
+  s_18cf24ad604233::t_46d36d4a8969f0 70-162
+  s_18cf24ad604233::t_8adbe26e0997b0 1-69,163-209
+rache_s1_test.go
+  s_18cf24ad604233::t_269353009e29aa 86
+  s_18cf24ad604233::t_f85d95264a699a 16,21,87-88
+journeys/delegated-filing/1.0.0/journey.json
+  s_18cf24ad604233::t_b72d1c8655e772 42-49,107-112,139-149,153-154,156-163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f838d05bba1b77cb955f8978773b1fa0dd3408fd",
+  "prompts": {},
+  "sessions": {
+    "s_18cf24ad604233": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c905-ac11-7271-a2eb-7b6d9c8a840f",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
