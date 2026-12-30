@@ -48,6 +48,7 @@ The `mtc` generator enforces strict AST guardrails at build time. Violations rej
    ```sh
    go tool mtc -audit
    go tool mtc -lint-migrations -fail-on ERROR
+   go tool mtc -journey-audit -fail-on ERROR
    ```
 
 ## Built-in MCP Oracle (`go tool mtc -mcp`)
@@ -60,3 +61,14 @@ Inspect the architecture and blast radius directly via the MCP server configured
 - `mtc_lint_migrations`: Zero-downtime PostgreSQL 17 lock and rewrite safety linter.
 - `mtc_slots`: Contract vocabulary manifest for features.
 - `mtc_anatomy_diff`: Compare base and head anatomy snapshots against severity gates.
+- `mtc_journeys`: Compiled opt-in business journey declarations and audit report.
+- `mtc_journey_audit`: Static journey validation (`J001`–`J005`) against compiled features, sinks, and restricted classes.
+
+## Verified Failure Ledger (Evidence-Gated)
+
+Keep this section under **10 bullets**. Only add a rule when backed by an observed compiler, audit, migration-lint, journey-audit, or test failure; remove any rule once the compiler enforces it automatically.
+
+- **Replay-safe `CheckAccess` (`factory.AccessRequest`):** `CheckAccess` receives `req.Target` (request path), not the decoded JSON body. Derive resource IDs (such as `caseID` from `/cases/{id}/filings`) from `req.Target` and check live `authority_grants` inside `env.Tx` so both fresh writes and `Idempotency-Key` replays fail closed (`403`) after authority revocation.
+- **Indexed tenant foreign keys (`-lint-migrations`):** Every foreign key on a tenant-scoped table (`aso_certificates`, `esocial_filings`, `case_evidence_events`) must carry a matching composite `(tenant, <fk_col>)` index to avoid sequential-scan locks flagged by `-lint-migrations -fail-on ERROR`.
+- **Restricted data classes (`store/classes.json` + `-journey-audit`):** Any route returning a restricted class (`clinical_detail`, `credential_secret`) must declare `"access": "contextual"` and explicit `"allowedClasses"`; routes emitting only `health_conclusion` (such as `show-aso`) must keep `clinical_detail` out of `allowedClasses` and output structs.
+- **Universal `FORCE RLS` invariant:** Every domain table in `store/migrations/` must declare `tenant text NOT NULL DEFAULT current_setting('app.tenant', true) REFERENCES public.tenants(id)`, call `SELECT public.tenant_table(...)`, and enable `ALTER TABLE ... FORCE ROW LEVEL SECURITY`.
