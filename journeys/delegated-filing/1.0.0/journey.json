@@ -1,0 +1,146 @@
+{
+  "format": "proposal-0",
+  "id": "delegated-filing",
+  "version": "1.0.0",
+  "origin": "Synthetic occupational health and delegated filing scenario.",
+  "initial": "start",
+  "owners": [
+    "physician",
+    "accountant"
+  ],
+  "deadlines": [],
+  "evidence": [],
+  "bindings": {
+    "open-case": {
+      "kind": "http",
+      "target": "open-case"
+    },
+    "grant-authority": {
+      "kind": "http",
+      "target": "grant-authority"
+    },
+    "sign-aso": {
+      "kind": "http",
+      "target": "sign-aso"
+    },
+    "submit-filing": {
+      "kind": "http",
+      "target": "submit-filing"
+    },
+    "revoke-authority": {
+      "kind": "http",
+      "target": "revoke-authority"
+    },
+    "show-aso": {
+      "kind": "http",
+      "target": "show-aso"
+    },
+    "accountant-handoff": {
+      "kind": "external",
+      "target": "accountant-handoff",
+      "basis": "Manual handoff to an accountant; acknowledgement is recorded outside this service."
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "exits": [
+        {
+          "via": "open-case",
+          "outcome": "open-case-complete",
+          "requires": [],
+          "to": "case-open"
+        }
+      ]
+    },
+    {
+      "id": "case-open",
+      "exits": [
+        {
+          "via": "grant-authority",
+          "outcome": "grant-authority-complete",
+          "requires": [],
+          "to": "authority-granted"
+        }
+      ]
+    },
+    {
+      "id": "authority-granted",
+      "exits": [
+        {
+          "via": "sign-aso",
+          "outcome": "sign-aso-complete",
+          "requires": [],
+          "to": "signed"
+        }
+      ],
+      "human": true,
+      "owner": "physician"
+    },
+    {
+      "id": "signed",
+      "exits": [
+        {
+          "via": "submit-filing",
+          "outcome": "submit-filing-complete",
+          "requires": [],
+          "to": "queued"
+        }
+      ]
+    },
+    {
+      "id": "queued",
+      "exits": [
+        {
+          "via": "revoke-authority",
+          "outcome": "revoke-authority-complete",
+          "requires": [],
+          "to": "revoked"
+        }
+      ]
+    },
+    {
+      "id": "revoked",
+      "exits": [
+        {
+          "via": "show-aso",
+          "outcome": "show-aso-complete",
+          "requires": [],
+          "to": "certificate-viewed"
+        }
+      ]
+    },
+    {
+      "id": "certificate-viewed",
+      "exits": [
+        {
+          "via": "accountant-handoff",
+          "outcome": "accountant-handoff-complete",
+          "requires": [],
+          "to": "handed-off"
+        }
+      ],
+      "human": true,
+      "owner": "accountant"
+    }
+  ],
+  "terminals": {
+    "handed-off": "Handed off; external filing acceptance is not established."
+  },
+  "deliveryClaims": [],
+  "scenarios": [
+    {
+      "id": "S1",
+      "path": [
+        "open-case-complete",
+        "grant-authority-complete",
+        "sign-aso-complete",
+        "submit-filing-complete",
+        "revoke-authority-complete",
+        "show-aso-complete",
+        "accountant-handoff-complete"
+      ],
+      "expect": "handed-off"
+    }
+  ]
+}
