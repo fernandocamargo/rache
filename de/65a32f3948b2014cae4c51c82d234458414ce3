@@ -1,0 +1,29 @@
+features/dispatch-filing/feature.json
+  s_18cf24ad604233::t_3e1bf7ef9f54e9 1
+features/case-timeline/feature.json
+  s_18cf24ad604233::t_3e1bf7ef9f54e9 1
+features/case-timeline/contracts_test.go
+  s_18cf24ad604233::t_95520dbee69119 1-19
+features/case-timeline/contracts.go
+  s_18cf24ad604233::t_3d57519648c35d 1-27
+features/dispatch-filing/contracts.go
+  s_18cf24ad604233::t_b0221f5664a834 1-179
+outbox/sinks.json
+  s_18cf24ad604233::t_396f6cc228988d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "de65a32f3948b2014cae4c51c82d234458414ce3",
+  "prompts": {},
+  "sessions": {
+    "s_18cf24ad604233": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c905-ac11-7271-a2eb-7b6d9c8a840f",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
