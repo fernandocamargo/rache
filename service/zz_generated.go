@@ -7,6 +7,8 @@ import (
 	"github.com/everything-dies/mechanization-takes-command/factory"
 	"github.com/everything-dies/mechanization-takes-command/platform"
 	"github.com/fernandocamargo/rache/app"
+	casetimeline "github.com/fernandocamargo/rache/features/case-timeline"
+	dispatchfiling "github.com/fernandocamargo/rache/features/dispatch-filing"
 	grantauthority "github.com/fernandocamargo/rache/features/grant-authority"
 	opencase "github.com/fernandocamargo/rache/features/open-case"
 	revokeauthority "github.com/fernandocamargo/rache/features/revoke-authority"
@@ -28,6 +30,8 @@ func NewService(deps platform.Dependencies) (factory.Service, error) {
 // NewServiceWithServices mounts all features with the host’s configured handles.
 func NewServiceWithServices(deps platform.Dependencies, services app.Services) (factory.Service, error) {
 	return factory.BuildWithServices(deps, services,
+		casetimeline.Mount,
+		dispatchfiling.Mount,
 		grantauthority.Mount,
 		opencase.Mount,
 		revokeauthority.Mount,
@@ -35,10 +39,18 @@ func NewServiceWithServices(deps platform.Dependencies, services app.Services) (
 		showclinicalrecord.Mount,
 		signaso.Mount,
 		submitfiling.Mount,
+		func(_ *factory.Runtime, service *factory.Service, _ app.Services) error {
+			service.OutboxRoutes["sst.filing.lifecycle"] = []string{"sst-events"}
+			service.OutboxAttempts["sst-events"] = 3
+			service.OutboxWorkers["sst-events"] = 1
+			return nil
+		},
 	)
 }
 
 // OutboxPolicies returns the transport policies for the declared sinks.
 func OutboxPolicies() map[string]factory.SinkPolicy {
-	return map[string]factory.SinkPolicy{}
+	return map[string]factory.SinkPolicy{
+		"sst-events": {Type: "broker", Handle: "sst.filing.lifecycle", Timeout: 5000000000, Failures: 3, Cooldown: 30000000000},
+	}
 }

@@ -1,0 +1,1 @@
+{"sst-events":{"type":"broker","handle":"sst.filing.lifecycle","attempts":3,"workers":1,"timeout":"5s","failures":3,"cooldown":"30s"}}
