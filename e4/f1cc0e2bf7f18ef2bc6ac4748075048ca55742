@@ -1,0 +1,42 @@
+services/esocial/client.go
+  s_96e0ab459eed84::t_d08a604f199264 4,6-18
+  s_96e0ab459eed84::t_07209589d57260 1-3,5
+cmd/host/main.go
+  s_18cf24ad604233::t_b72d1c8655e772 4-7,14-21
+go.mod
+  s_18cf24ad604233::t_bb028b03f24e60 8
+adapters/esocial/client_test.go
+  s_96e0ab459eed84::t_07209589d57260 1-32
+services/esocial/service.json
+  s_96e0ab459eed84::t_07209589d57260 1
+adapters/esocial/client.go
+  s_96e0ab459eed84::t_07209589d57260 1-9,12,17-23,25-39,41-42,46-49,51-91
+  s_96e0ab459eed84::t_a79212ebb018b0 24,40,43-45,50
+  s_96e0ab459eed84::t_d08a604f199264 10-11,13-16
+app/zz_services.go
+  s_96e0ab459eed84::t_295c8ccaf6271a 7,10-11,20-21,38-40,47-48,69-73,76-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e4f1cc0e2bf7f18ef2bc6ac4748075048ca55742",
+  "prompts": {},
+  "sessions": {
+    "s_18cf24ad604233": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c905-ac11-7271-a2eb-7b6d9c8a840f",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_96e0ab459eed84": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c902-f847-7b60-a97c-68fd8ef8f572",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
