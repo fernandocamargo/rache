@@ -3,8 +3,9 @@ module github.com/fernandocamargo/rache
 go 1.27.5
 
 require (
-	github.com/everything-dies/mechanization-takes-command v0.9.0
+	github.com/everything-dies/mechanization-takes-command v0.9.1
 	github.com/jackc/pgx/v5 v5.13.0
+	github.com/riverqueue/river v0.51.2
 )
 
 require (
@@ -122,7 +123,6 @@ require (
 	github.com/qmuntal/stateless v1.8.0 // indirect
 	github.com/r3labs/diff/v3 v3.0.2 // indirect
 	github.com/rcrowley/go-metrics v0.0.0-20250401214520-65e299d6c5c9 // indirect
-	github.com/riverqueue/river v0.51.2 // indirect
 	github.com/riverqueue/river/riverdriver v0.51.2 // indirect
 	github.com/riverqueue/river/riverdriver/riverpgxv5 v0.51.2 // indirect
 	github.com/riverqueue/river/rivershared v0.51.2 // indirect

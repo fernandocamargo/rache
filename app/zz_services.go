@@ -4,8 +4,11 @@
 package app
 
 import (
+	"context"
 	"github.com/everything-dies/mechanization-takes-command/factory"
 	"github.com/everything-dies/mechanization-takes-command/platform"
+	esocial "github.com/fernandocamargo/rache/services/esocial"
+	"time"
 )
 
 // Services contains the typed handles to the outside services.
@@ -14,6 +17,8 @@ type Services struct {
 	Clock platform.Clock
 	// Logger writes runtime events.
 	Logger platform.Logger
+	// Esocial is the generated handle for Esocial.
+	Esocial *Esocial
 }
 
 // Mount registers a feature with the application's shared handles.
@@ -30,12 +35,17 @@ func Build(deps platform.Dependencies, mounts ...Mount) (factory.Service, error)
 
 // WithPolicies returns service handles with the feature's call overrides.
 func (services Services) WithPolicies(policies map[string]factory.Policy) Services {
+	if services.Esocial != nil {
+		services.Esocial = services.Esocial.WithEsocialPolicy(policies["esocial"])
+	}
 	return services
 }
 
 // Has reports whether a named outside-service handle is configured.
 func (services Services) Has(name string) bool {
 	switch name {
+	case "esocial":
+		return services.Esocial != nil
 	default:
 		return false
 	}
@@ -56,5 +66,53 @@ func ConfiguredServices(deps platform.Dependencies) (Services, error) {
 
 // WithTransient returns service handles that use the feature's retry rule.
 func (services Services) WithTransient(transient factory.Transient) Services {
+	if services.Esocial != nil {
+		copy := *services.Esocial
+		copy.ServiceHandle = copy.ServiceHandle.WithTransient(transient)
+		services.Esocial = &copy
+	}
 	return services
+}
+
+// Esocial calls the Esocial service with its client.
+type Esocial struct {
+	client esocial.Client
+	factory.ServiceHandle
+}
+
+// NewEsocial creates the typed handle for Esocial.
+func NewEsocial(impl esocial.Client) *Esocial {
+	policy := factory.Policy{Dependency: "esocial", Attempts: 1, Base: time.Duration(1000000000), Max: time.Duration(1000000000), Timeout: time.Duration(5000000000), Failures: 3, Cooldown: time.Duration(30000000000)}
+	return &Esocial{client: impl, ServiceHandle: factory.NewServiceHandle(policy)}
+}
+
+// WithEsocialPolicy returns a handle that uses the feature's call policy.
+func (handle *Esocial) WithEsocialPolicy(policy factory.Policy) *Esocial {
+	copy := *handle
+	copy.ServiceHandle = handle.ServiceHandle.WithPolicy(policy)
+	return &copy
+}
+
+// QueryProtocol calls Esocial.QueryProtocol with the client.
+func (handle *Esocial) QueryProtocol(ctx context.Context, argument1 string) (esocial.PollResult, error) {
+	return factory.CallService(ctx, handle.ServiceHandle, false, func(executionContext context.Context) (esocial.PollResult, error) {
+		var zeroResult esocial.PollResult
+		result, err := handle.client.QueryProtocol(executionContext, argument1)
+		if err != nil {
+			return zeroResult, err
+		}
+		return result, nil
+	})
+}
+
+// TransmitBatch calls Esocial.TransmitBatch with the client.
+func (handle *Esocial) TransmitBatch(ctx context.Context, argument1 esocial.TransmitRequest) (esocial.TransmitResult, error) {
+	return factory.CallService(ctx, handle.ServiceHandle, false, func(executionContext context.Context) (esocial.TransmitResult, error) {
+		var zeroResult esocial.TransmitResult
+		result, err := handle.client.TransmitBatch(executionContext, argument1)
+		if err != nil {
+			return zeroResult, err
+		}
+		return result, nil
+	})
 }

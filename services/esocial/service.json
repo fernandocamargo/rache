@@ -1,0 +1,1 @@
+{"protocol":"adapter","interface":"Client","calls":{"attempts":1,"base":"1s","max":"1s","timeout":"5s","failures":3,"cooldown":"30s"}}

@@ -156,8 +156,8 @@ github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261014170222-9c4befd3c4
 github.com/envoyproxy/protoc-gen-validate v0.1.0/go.mod h1:iSmxcyjqTsJpI2R4NaDN7+kN2VEUnK/pcBlmesArF7c=
 github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
 github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
-github.com/everything-dies/mechanization-takes-command v0.9.0 h1:26LN8NDbympifZNdMZ1Qe2XfCsgtdXG0dykohxfjD5U=
-github.com/everything-dies/mechanization-takes-command v0.9.0/go.mod h1:y50j1D73VYabVEtRWFLaWhVyfLRL/RG/dDnT1x7AE5g=
+github.com/everything-dies/mechanization-takes-command v0.9.1 h1:ncccwKnXIDcadA1v8UCALolhY4Wkw/xLOCcKTwsmZMo=
+github.com/everything-dies/mechanization-takes-command v0.9.1/go.mod h1:y50j1D73VYabVEtRWFLaWhVyfLRL/RG/dDnT1x7AE5g=
 github.com/failsafe-go/failsafe-go v0.9.8 h1:NzahTEc+vg6FqCJV0Sy9mgwcaCemB81c8iSHWTF/urU=
 github.com/failsafe-go/failsafe-go v0.9.8/go.mod h1:wMKUFRbxxjWwvwhJttSiim9BaQssrlZV4lk0IwPkwUc=
 github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
