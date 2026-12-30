@@ -1,0 +1,78 @@
+features/grant-authority/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-6
+features/show-clinical-record/contracts.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-33
+  s_bfe3bf7a1f595f::t_2d9c4b8304c86d 1
+features/revoke-authority/contracts.go
+  s_bfe3bf7a1f595f::t_59d2895c1cc4d3 1,9-11,14-15,17-19,22-27,29,31-55
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-8,12-13,16,20-21,28,30,56
+features/show-clinical-record/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-41
+features/show-aso/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-14
+features/sign-aso/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-41
+features/revoke-authority/zz_generated.go
+  s_bfe3bf7a1f595f::t_11fa13308cc946 7,23-28
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-6,8-22,29-38
+features/submit-filing/contracts.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-96
+  s_16702698a0dfda::t_b232bab63b5961 1
+features/grant-authority/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-32
+features/submit-filing/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-10
+features/sign-aso/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-10
+features/open-case/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-32
+features/revoke-authority/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-6
+features/show-clinical-record/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-16
+features/sign-aso/contracts.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-48
+  s_bfe3bf7a1f595f::t_924769c94dc363 1
+features/submit-filing/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-42
+features/show-aso/contracts.go
+  s_bfe3bf7a1f595f::t_63fac37e43f538 1,6,10-12,15-16,18-19,22-23,25-52,55-62
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-5,7-9,13-14,17,20-21,24,53-54,63
+features/grant-authority/contracts.go
+  s_bfe3bf7a1f595f::t_045b7d9ed2fd5a 1,6,10,13-21,24-28,31-34,38-43
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-5,7-9,11-12,22-23,29-30,35-37,44
+features/submit-filing/contracts_test.go
+  s_16702698a0dfda::t_7c64327e7fb6bf 11,13-14
+  s_bfe3bf7a1f595f::t_72e8c980b353c3 1-10,12,15-16
+features/show-aso/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-40
+features/open-case/contracts.go
+  s_bfe3bf7a1f595f::t_045b7d9ed2fd5a 1,6,10-11,14-21,24-29,32,34-42
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 2-5,7-9,12-13,22-23,30-31,33,43
+features/open-case/feature.json
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6513877570e2e0dfa809e1a1fb87556efd44c2da",
+  "prompts": {},
+  "sessions": {
+    "s_16702698a0dfda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c877-33cd-7323-be7c-465248d7c4d5",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_bfe3bf7a1f595f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c871-9d17-7fc1-9d15-1564625eb23b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
