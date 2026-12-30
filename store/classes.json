@@ -1,0 +1,6 @@
+{
+  "classes": ["public", "commercial", "pii", "health_conclusion", "clinical_detail", "credential_secret"],
+  "defaultAllowed": ["public", "commercial"],
+  "publicClass": "public",
+  "restricted": ["clinical_detail", "credential_secret"]
+}

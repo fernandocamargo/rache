@@ -1,0 +1,16 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema: [core-schema, migrations]
+    queries: queries
+    gen:
+      go:
+        package: sqlc
+        out: internal/sqlc
+        sql_package: pgx/v5
+        emit_db_tags: true
+        output_models_file_name: zz_models.go
+        output_db_file_name: zz_queries.go
+      json:
+        out: tables
+        filename: zz_catalog.json
