@@ -1,0 +1,10 @@
+{
+  "route": "POST /cases/{id}/aso",
+  "permission": "write",
+  "status": 201,
+  "audit": false,
+  "denyAgents": true,
+  "access": "contextual",
+  "accessAudit": true,
+  "accessAuditMandatory": true
+}

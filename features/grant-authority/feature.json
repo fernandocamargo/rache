@@ -1,0 +1,6 @@
+{
+  "route": "POST /authority-grants",
+  "permission": "write",
+  "status": 201,
+  "audit": false
+}

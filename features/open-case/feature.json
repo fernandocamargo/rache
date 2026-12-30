@@ -1,0 +1,6 @@
+{
+  "route": "POST /cases",
+  "permission": "write",
+  "status": 201,
+  "audit": false
+}

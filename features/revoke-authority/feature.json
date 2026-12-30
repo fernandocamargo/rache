@@ -1,0 +1,6 @@
+{
+  "route": "POST /authority-grants/{id}/revoke",
+  "permission": "write",
+  "idempotent": true,
+  "audit": false
+}

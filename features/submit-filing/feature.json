@@ -1,0 +1,10 @@
+{
+  "route": "POST /cases/{id}/filings",
+  "permission": "write",
+  "status": 201,
+  "idempotent": true,
+  "audit": false,
+  "access": "contextual",
+  "accessAudit": true,
+  "accessAuditMandatory": true
+}

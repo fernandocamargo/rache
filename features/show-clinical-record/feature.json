@@ -1,0 +1,16 @@
+{
+  "route": "GET /cases/{id}/clinical",
+  "permission": "read",
+  "readonly": true,
+  "audit": false,
+  "denyAgents": true,
+  "access": "contextual",
+  "accessAudit": true,
+  "accessAuditMandatory": true,
+  "allowedClasses": [
+    "public",
+    "commercial",
+    "health_conclusion",
+    "clinical_detail"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "route": "GET /cases/{id}/aso",
+  "permission": "read",
+  "readonly": true,
+  "audit": false,
+  "access": "contextual",
+  "accessAudit": true,
+  "accessAuditMandatory": true,
+  "allowedClasses": [
+    "public",
+    "commercial",
+    "health_conclusion"
+  ]
+}
