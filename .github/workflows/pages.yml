@@ -1,0 +1,39 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: |
+          mkdir -p docs/site
+          go tool mtc -anatomy -anatomy-repo https://github.com/fernandocamargo/rache/blob/main > docs/site/index.html
+          go tool mtc -openapi > docs/site/openapi.json
+          go tool mtc -ts-client > docs/site/client.ts
+          go tool mtc -journeys-json > docs/site/journeys.json
+          go tool mtc -journey-manual > docs/site/runbook.md
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

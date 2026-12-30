@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rache
+    volumes:
+      - ./deploy/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rache"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  migrate:
+    build: .
+    entrypoint: ["/app/migrate"]
+    environment:
+      SC_MIGRATE_DATABASE_URL: postgres://postgres:postgres@db:5432/rache?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+  host:
+    build: .
+    environment:
+      SC_DATABASE_URL: postgres://service_contracts_app:app_dev_password@db:5432/rache?sslmode=disable
+      SC_HOST_NAME: rache
+      SC_LISTEN_ADDR: :8080
+      SC_OPS_ADDR: :9090
+      SC_DRAIN_DELAY: 2s
+      SC_REGION: local
+      SC_ENVIRONMENT: local
+      SC_JWKS_URL: ${SC_JWKS_URL:?set SC_JWKS_URL}
+      SC_JWT_ISSUER: ${SC_JWT_ISSUER:?set SC_JWT_ISSUER}
+      SC_JWT_AUDIENCE: ${SC_JWT_AUDIENCE:?set SC_JWT_AUDIENCE}
+      SC_JOB_TIMEOUT: 30s
+      SC_SHUTDOWN_TIMEOUT: 10s
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

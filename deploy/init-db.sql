@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public;
+
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'service_contracts_app') THEN
+        CREATE ROLE service_contracts_app LOGIN PASSWORD 'app_dev_password' NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION;
+    END IF;
+END
+$$;
