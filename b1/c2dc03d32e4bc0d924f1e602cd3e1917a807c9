@@ -1,0 +1,47 @@
+README.md
+  s_bfe3bf7a1f595f::t_0257e1d6ef165d 1-18
+.github/workflows/pages.yml
+  s_bfe3bf7a1f595f::t_eae7fd6b054333 1-39
+service/zz_generated.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-44
+go.mod
+  s_16702698a0dfda::t_03c9993e0940d2 18-174
+  s_16702698a0dfda::t_3559f25eecdcc5 1-17,175-201
+.github/workflows/ci.yml
+  s_bfe3bf7a1f595f::t_eae7fd6b054333 1-22
+  s_bfe3bf7a1f595f::t_a263114eafaa10 23-25
+app/zz_services.go
+  s_bfe3bf7a1f595f::t_f3e498215fffe5 1-60
+docker-compose.yml
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 7-27
+  s_bfe3bf7a1f595f::t_1a6e0dddc65621 1-6,28-43
+generate.go
+  s_bfe3bf7a1f595f::t_db1c3773a446a2 1-2
+  s_bfe3bf7a1f595f::t_4d2fe388542c2e 3-7
+go.sum
+  s_16702698a0dfda::t_d382c2d4b754ed 1-702
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b1c2dc03d32e4bc0d924f1e602cd3e1917a807c9",
+  "prompts": {},
+  "sessions": {
+    "s_16702698a0dfda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c877-33cd-7323-be7c-465248d7c4d5",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_bfe3bf7a1f595f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c871-9d17-7fc1-9d15-1564625eb23b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
