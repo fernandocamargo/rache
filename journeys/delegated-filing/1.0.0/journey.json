@@ -8,8 +8,8 @@
     "physician",
     "accountant"
   ],
-  "deadlines": [],
-  "evidence": [],
+  "deadlines": ["filing-review-due", "dispatch-due"],
+  "evidence": ["signed-aso-digest", "authority-grant-ref", "handoff-ack"],
   "bindings": {
     "open-case": {
       "kind": "http",
