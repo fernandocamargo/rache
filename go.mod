@@ -3,9 +3,10 @@ module github.com/fernandocamargo/rache
 go 1.27.5
 
 require (
-	github.com/everything-dies/mechanization-takes-command v0.14.0
+	github.com/everything-dies/mechanization-takes-command v0.15.0
 	github.com/everything-dies/mtc-approvals v0.1.1
-	github.com/everything-dies/mtc-auth v0.1.1
+	github.com/everything-dies/mtc-auth v0.1.3
+	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/riverqueue/river v0.51.2
 )
@@ -15,7 +16,6 @@ require (
 	dario.cat/mergo v1.0.2 // indirect
 	filippo.io/edwards25519 v1.2.0 // indirect
 	github.com/Azure/go-ansiterm v0.0.0-20261006220739-8c912ac31dd4 // indirect
-	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.62.0 // indirect
 	github.com/MicahParks/jwkset v0.11.4 // indirect
 	github.com/MicahParks/keyfunc/v3 v3.9.2 // indirect
 	github.com/Microsoft/go-winio v0.6.4 // indirect
@@ -55,7 +55,6 @@ require (
 	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/google/cel-go v0.28.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/uuid v1.6.0 // indirect
 	github.com/huandu/go-clone v1.7.3 // indirect
 	github.com/huandu/go-sqlbuilder v1.47.2 // indirect
 	github.com/huandu/xstrings v1.4.0 // indirect
