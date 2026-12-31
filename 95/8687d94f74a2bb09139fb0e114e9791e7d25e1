@@ -1,0 +1,27 @@
+README.md
+  s_c419455354676c::t_781fce6f2b9f07 3,17
+rache_repro_rehydrate_test.go
+  s_c419455354676c::t_033617473b17ec 28,32,129-131
+  s_c419455354676c::t_781fce6f2b9f07 1-27,29-31,33-128,132-140
+go.mod
+  s_c419455354676c::t_6c6c5da368e2cc 9
+  s_c419455354676c::t_bb52e916845c80 6,8
+go.sum
+  s_c419455354676c::t_93fa20aa8134a2 146-147,150-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "958687d94f74a2bb09139fb0e114e9791e7d25e1",
+  "prompts": {},
+  "sessions": {
+    "s_c419455354676c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cbca-08de-7273-bd09-52e3b2d64f5d",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
