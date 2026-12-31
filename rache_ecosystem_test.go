@@ -312,8 +312,11 @@ func TestRacheSanitizedReproBundleAndTSFixture(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if clean.Path == req.URL.Path || !strings.Contains(clean.Path, cases["id"].(string)) {
+		t.Fatalf("expected sanitized path to use pseudonymized case id, got %q (raw %q)", clean.Path, req.URL.Path)
+	}
 	replay := httptest.NewRecorder()
-	handler.ServeHTTP(replay, httptest.NewRequest("GET", req.URL.Path, nil))
+	handler.ServeHTTP(replay, httptest.NewRequest("GET", clean.Path, nil))
 	if replay.Code != 200 || replay.Header().Get("X-Trace-Id") != "trace-repro" || !bytes.Equal(replay.Body.Bytes(), clean.Response.Body) {
 		t.Fatalf("replay: %d %s", replay.Code, replay.Body.String())
 	}
