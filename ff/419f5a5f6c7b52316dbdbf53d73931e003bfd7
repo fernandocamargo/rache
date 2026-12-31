@@ -1,0 +1,39 @@
+journeys/delegated-filing/1.0.0/journey.json
+  s_c11dd0036ef778::t_06b6806a5db990 11-12
+lib/calendar/calendar.go
+  s_c11dd0036ef778::t_12e6735501d95c 1-8,10-19,25-27,40-67
+  s_c11dd0036ef778::t_6a62c0227e0aaa 9,20-24,28-39
+lib/cases/cases_test.go
+  s_c11dd0036ef778::t_06b6806a5db990 1-42
+lib/cases/cases.go
+  s_c11dd0036ef778::t_06b6806a5db990 13-18,20-22,28-45,50-52,57,59-62,68-69
+  s_c11dd0036ef778::t_12e6735501d95c 1-12,19,23-27,46-49,53-56,58,63-67,70-71
+rache_journey_test.go
+  s_c11dd0036ef778::t_6a484dce2168a3 1-136
+lib/calendar/calendar_test.go
+  s_c11dd0036ef778::t_6a62c0227e0aaa 14,27-29
+  s_c11dd0036ef778::t_06b6806a5db990 1-13,15-26,30-34
+go.mod
+  s_c11dd0036ef778::t_558d13ff26f6b2 18
+  s_c11dd0036ef778::t_e559249568629b 6,8
+README.md
+  s_c11dd0036ef778::t_06b6806a5db990 3-7,11
+go.sum
+  s_c11dd0036ef778::t_c6de32f6f91aca 146-147,150-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ff419f5a5f6c7b52316dbdbf53d73931e003bfd7",
+  "prompts": {},
+  "sessions": {
+    "s_c11dd0036ef778": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb56-a4ee-75e3-ab3d-f3a368538497",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
