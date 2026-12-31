@@ -1,0 +1,38 @@
+features/show-clinical-record/zz_generated.go
+  s_41421b9b0250b4::t_c81e32db882b37 22
+features/revoke-authority/zz_generated.go
+  s_41421b9b0250b4::t_c81e32db882b37 8,18-26
+README.md
+  s_41421b9b0250b4::t_26e5e1ac26aca1 3,7
+go.mod
+  s_41421b9b0250b4::t_26e5e1ac26aca1 7-8
+  s_41421b9b0250b4::t_b6fddaff52e22d 6
+features/revoke-authority/feature.json
+  s_41421b9b0250b4::t_4484275eba9703 5-8
+features/show-clinical-record/feature.json
+  s_41421b9b0250b4::t_9bb97655917de4 15-16
+go.sum
+  s_41421b9b0250b4::t_e2edd4a8a9e83e 159-164
+rache_ecosystem_test.go
+  s_41421b9b0250b4::t_3cc179c218973a 1-327
+rache_flow_test.go
+  s_41421b9b0250b4::t_0526e621287af3 78,80,83
+rache_s1_test.go
+  s_41421b9b0250b4::t_8b655064a6ee42 74,81-82,88,178-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "067b6885d8e43ab4c7515e9cf9c45e4bf5be6759",
+  "prompts": {},
+  "sessions": {
+    "s_41421b9b0250b4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ca01-c429-7790-9825-0ebeff767685",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
