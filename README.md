@@ -1,6 +1,6 @@
 # rache
 
-rache is a synthetic Brazilian occupational health and eSocial reference consumer of [mechanization-takes-command v0.15.0](https://github.com/everything-dies/mechanization-takes-command). All example identifiers must be fictional. The project is incomplete and is not suitable for real health data or operational use.
+rache is a synthetic Brazilian occupational health and eSocial reference consumer of [mechanization-takes-command v0.17.0](https://github.com/everything-dies/mechanization-takes-command). All example identifiers must be fictional. The project is incomplete and is not suitable for real health data or operational use.
 
 The core has no cloud or broker SDK dependencies for this PostgreSQL and HTTP consumer. Journey-aware anatomy and the MCP blast radius include journey bindings and steps.
 
@@ -14,7 +14,7 @@ The core has no cloud or broker SDK dependencies for this PostgreSQL and HTTP co
 
 The data model separates occupational fitness conclusions from clinical notes and records case evidence in tenant-scoped PostgreSQL tables. The delegated-filing journey describes a handoff without claiming government acceptance.
 
-Authority revocation requires fresh MFA (within 15 minutes) and rejects delegated callers. Clinical records also reject delegated access. Integration tests exercise [mtc-auth v0.1.3](https://github.com/everything-dies/mtc-auth) for browser step-up and [mtc-approvals v0.1.1](https://github.com/everything-dies/mtc-approvals) for tenant-scoped approval chains. The framework's `platform/repro` sanitizes and replays captured requests for debugging. `TestRacheBugObfuscationAndPG17Rehydration` proves that one sanitized bundle preserves foreign keys when rehydrated into PostgreSQL 17 and supplies the same pseudonymized path to a database-free frontend replay, without customer impersonation. Set `STORETEST_DATABASE_URL` to run the live database portion.
+Authority revocation requires fresh MFA (within 15 minutes) and rejects delegated callers. Clinical records also reject delegated access. Integration tests exercise [mtc-auth v0.1.3](https://github.com/everything-dies/mtc-auth) for browser step-up and [mtc-approvals v0.1.2](https://github.com/everything-dies/mtc-approvals) for tenant-scoped approval chains. The framework's `platform/repro` sanitizes and replays captured requests for debugging. `TestRacheBugObfuscationAndPG17Rehydration` proves that one sanitized bundle preserves foreign keys when rehydrated into PostgreSQL 17 and supplies the same pseudonymized path to a database-free frontend replay, without customer impersonation. Set `STORETEST_DATABASE_URL` to run the live database portion.
 
 Generate and check the service with:
 
@@ -22,7 +22,5 @@ Generate and check the service with:
 go generate ./...
 go build ./...
 go vet ./...
-go tool mtc -audit
-go tool mtc -lint-migrations -fail-on ERROR
-go tool mtc -journey-audit -fail-on ERROR
+go tool mtc check --fail-on ERROR
 ```

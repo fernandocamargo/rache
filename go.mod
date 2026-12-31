@@ -3,8 +3,8 @@ module github.com/fernandocamargo/rache
 go 1.27.5
 
 require (
-	github.com/everything-dies/mechanization-takes-command v0.15.0
-	github.com/everything-dies/mtc-approvals v0.1.1
+	github.com/everything-dies/mechanization-takes-command v0.17.0
+	github.com/everything-dies/mtc-approvals v0.1.2
 	github.com/everything-dies/mtc-auth v0.1.3
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.13.0
