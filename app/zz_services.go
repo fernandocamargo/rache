@@ -105,6 +105,18 @@ func (handle *Esocial) QueryProtocol(ctx context.Context, argument1 string) (eso
 	})
 }
 
+// ReconcileAttempt calls Esocial.ReconcileAttempt with the client.
+func (handle *Esocial) ReconcileAttempt(ctx context.Context, argument1 esocial.ReconcileRequest) (esocial.ReconcileResponse, error) {
+	return factory.CallService(ctx, handle.ServiceHandle, false, func(executionContext context.Context) (esocial.ReconcileResponse, error) {
+		var zeroResult esocial.ReconcileResponse
+		result, err := handle.client.ReconcileAttempt(executionContext, argument1)
+		if err != nil {
+			return zeroResult, err
+		}
+		return result, nil
+	})
+}
+
 // TransmitBatch calls Esocial.TransmitBatch with the client.
 func (handle *Esocial) TransmitBatch(ctx context.Context, argument1 esocial.TransmitRequest) (esocial.TransmitResult, error) {
 	return factory.CallService(ctx, handle.ServiceHandle, false, func(executionContext context.Context) (esocial.TransmitResult, error) {

@@ -12,7 +12,19 @@ type TransmitRequest struct {
 type TransmitResult struct{ ProtocolRef string }
 type PollResult struct{ Status string }
 
+type ReconcileRequest struct {
+	Key      string
+	FilingID string
+}
+type ReconcileResponse struct {
+	Outcome      string `json:"outcome"`
+	ProtocolRef  string `json:"protocol_ref,omitempty"`
+	ReceiptRef   string `json:"receipt_ref,omitempty"`
+	RejectionRef string `json:"rejection_ref,omitempty"`
+}
+
 type Client interface {
 	TransmitBatch(context.Context, TransmitRequest) (TransmitResult, error)
 	QueryProtocol(context.Context, string) (PollResult, error)
+	ReconcileAttempt(context.Context, ReconcileRequest) (ReconcileResponse, error)
 }

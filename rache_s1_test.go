@@ -61,7 +61,7 @@ func TestMain(m *testing.M) { storetest.Run(m, os.DirFS("store/migrations")) }
 
 func TestScenarioS1AuthorityRevocationAndClassification(t *testing.T) {
 	ctx := t.Context()
-	pool := storetest.New(t, `INSERT INTO public.tenants (id, name, region) VALUES ('s1', 'Synthetic', 'one')`)
+	pool := storetest.New(t, `INSERT INTO public.tenants (id, name, region) VALUES ('s1', 'Synthetic', 'one'), ('s1-other', 'Synthetic other', 'one')`)
 	admin := storetest.Admin(t, pool)
 	var version int
 	if err := admin.QueryRow(ctx, `SELECT current_setting('server_version_num')::int`).Scan(&version); err != nil || version/10000 != 17 {
@@ -74,6 +74,7 @@ func TestScenarioS1AuthorityRevocationAndClassification(t *testing.T) {
 	clock := fake.NewControlledClock()
 	grants := map[string][]string{"s1": {"write"}}
 	identities := fake.Tokens{
+		"other-token":     {UserID: "doctor-other", Tenant: "s1-other", Roles: []string{"physician"}, Grants: map[string][]string{"s1-other": {"write"}}},
 		"physician-token": {UserID: "dr-silva", Tenant: "s1", Roles: []string{"physician", "operator"}, Grants: grants},
 		"agent-token":     {UserID: "agent-user", AgentID: "bot-01", OwnerID: "owner-01", Tenant: "s1", Roles: []string{"physician", "operator"}, Grants: grants},
 		"rep-token":       {UserID: "rep-almeida", Tenant: "s1", Roles: []string{"representative", "operator"}, Grants: grants},
@@ -172,6 +173,17 @@ func TestScenarioS1AuthorityRevocationAndClassification(t *testing.T) {
 	payload := `{"event_code":"S-2220"}`
 	result = request("POST", filing, "rep-token", payload, "filing-s1-key", 201)
 	filingID := requireID(result)
+	escalation := "/filings/" + filingID + "/escalations"
+	request("POST", escalation, "rep-token", `{}`, "escalate-denied", 403)
+	request("POST", escalation, "other-token", `{}`, "escalate-other", 404)
+	receipt := request("POST", escalation, "physician-token", `{}`, "escalate-s1", 201)
+	if requireID(receipt) == "" || receipt["filing_id"] != filingID || receipt["case_id"] != caseID || receipt["status"] != "review-requested" {
+		t.Fatalf("escalation receipt: %v", receipt)
+	}
+	replay := request("POST", escalation, "physician-token", `{}`, "escalate-s1", 201)
+	if replay["id"] != receipt["id"] {
+		t.Fatalf("escalation replay: %v", replay)
+	}
 	if result["status"] != "queued" || result["grant_id"] != grantID || result["case_id"] != caseID || result["event_code"] != "S-2220" {
 		t.Fatalf("filing: %v", result)
 	}

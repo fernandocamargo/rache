@@ -1,0 +1,19 @@
+{
+  "kind": "saga",
+  "route": "POST /filing-dispatches/{runID}/reconcile",
+  "permission": "write",
+  "roles": [
+    "operator",
+    "reconciliation",
+    "authority_admin"
+  ],
+  "denyAgents": false,
+  "deadline": "15s",
+  "status": 200,
+  "steps": [
+    {
+      "name": "lookup"
+    }
+  ],
+  "audit": false
+}

@@ -1,0 +1,172 @@
+{
+  "format": "proposal-0",
+  "id": "delegated-filing",
+  "version": "2.0.0",
+  "origin": "Synthetic filing correction and reconciliation scenario.",
+  "initial": "ready",
+  "owners": [
+    "physician",
+    "accountant"
+  ],
+  "bindings": {
+    "dispatch-filing": {
+      "kind": "flow",
+      "target": "dispatch-filing"
+    },
+    "grant-authority": {
+      "kind": "http",
+      "target": "grant-authority"
+    },
+    "revoke-authority": {
+      "kind": "http",
+      "target": "revoke-authority"
+    },
+    "escalate-filing": {
+      "kind": "http",
+      "target": "escalate-filing"
+    },
+    "reconcile-intent": {
+      "kind": "saga",
+      "target": "reconcile-intent"
+    },
+    "case-timeline": {
+      "kind": "projection",
+      "target": "case-timeline"
+    },
+    "accountant-handoff": {
+      "kind": "external",
+      "target": "accountant-handoff",
+      "basis": "Manual handoff to an accountant; acknowledgement is recorded outside this service."
+    }
+  },
+  "steps": [
+    {
+      "id": "ready",
+      "exits": [
+        {
+          "via": "dispatch-filing",
+          "outcome": "dispatched",
+          "requires": [],
+          "to": "awaiting-result"
+        },
+        {
+          "via": "revoke-authority",
+          "outcome": "authority-revoked",
+          "requires": [],
+          "to": "authority-hold"
+        }
+      ]
+    },
+    {
+      "id": "authority-hold",
+      "exits": [
+        {
+          "via": "grant-authority",
+          "outcome": "authority-restored",
+          "requires": [],
+          "to": "ready"
+        },
+        {
+          "via": "accountant-handoff",
+          "outcome": "handoff",
+          "requires": [],
+          "to": "delegated"
+        }
+      ]
+    },
+    {
+      "id": "awaiting-result",
+      "exits": [
+        {
+          "via": "dispatch-filing",
+          "outcome": "outcome-uncertain",
+          "requires": [],
+          "to": "uncertain"
+        },
+        {
+          "via": "case-timeline",
+          "outcome": "acceptance-projected",
+          "requires": [],
+          "to": "accepted"
+        },
+        {
+          "via": "escalate-filing",
+          "outcome": "review-requested",
+          "requires": [],
+          "to": "escalated"
+        }
+      ]
+    },
+    {
+      "id": "uncertain",
+      "exits": [
+        {
+          "via": "reconcile-intent",
+          "outcome": "non-receipt",
+          "requires": [
+            "dispatch-quiesced"
+          ],
+          "to": "ready"
+        },
+        {
+          "via": "reconcile-intent",
+          "outcome": "protocol-found",
+          "requires": [],
+          "to": "awaiting-result"
+        },
+        {
+          "via": "reconcile-intent",
+          "outcome": "rejection-found",
+          "requires": [],
+          "to": "correction-assigned"
+        },
+        {
+          "via": "reconcile-intent",
+          "outcome": "acceptance-found",
+          "requires": [],
+          "to": "accepted"
+        }
+      ]
+    }
+  ],
+  "terminals": {
+    "accepted": "Acceptance was observed.",
+    "delegated": "External handoff was requested.",
+    "escalated": "Review was requested.",
+    "correction-assigned": "A rejection requires correction."
+  },
+  "scenarios": [
+    {
+      "id": "happy-path",
+      "path": [
+        "dispatched",
+        "acceptance-projected"
+      ],
+      "expect": "accepted"
+    },
+    {
+      "id": "delegation-recovery",
+      "path": [
+        "authority-revoked",
+        "authority-restored",
+        "dispatched",
+        "acceptance-projected"
+      ],
+      "expect": "accepted"
+    },
+    {
+      "id": "reconciliation-recovery",
+      "path": [
+        "dispatched",
+        "outcome-uncertain",
+        "non-receipt",
+        "dispatched",
+        "acceptance-projected"
+      ],
+      "expect": "accepted"
+    }
+  ],
+  "evidence": [
+    "dispatch-quiesced"
+  ]
+}

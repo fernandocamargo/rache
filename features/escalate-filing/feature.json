@@ -1,0 +1,11 @@
+{
+  "kind": "http",
+  "route": "POST /filings/{id}/escalations",
+  "permission": "write",
+  "roles": ["physician", "authority_admin"],
+  "denyAgents": true,
+  "denyDelegated": true,
+  "idempotent": true,
+  "status": 201,
+  "audit": false
+}

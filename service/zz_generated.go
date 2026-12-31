@@ -9,8 +9,10 @@ import (
 	"github.com/fernandocamargo/rache/app"
 	casetimeline "github.com/fernandocamargo/rache/features/case-timeline"
 	dispatchfiling "github.com/fernandocamargo/rache/features/dispatch-filing"
+	escalatefiling "github.com/fernandocamargo/rache/features/escalate-filing"
 	grantauthority "github.com/fernandocamargo/rache/features/grant-authority"
 	opencase "github.com/fernandocamargo/rache/features/open-case"
+	reconcileintent "github.com/fernandocamargo/rache/features/reconcile-intent"
 	revokeauthority "github.com/fernandocamargo/rache/features/revoke-authority"
 	showaso "github.com/fernandocamargo/rache/features/show-aso"
 	showclinicalrecord "github.com/fernandocamargo/rache/features/show-clinical-record"
@@ -32,8 +34,10 @@ func NewServiceWithServices(deps platform.Dependencies, services app.Services) (
 	return factory.BuildWithServices(deps, services,
 		casetimeline.Mount,
 		dispatchfiling.Mount,
+		escalatefiling.Mount,
 		grantauthority.Mount,
 		opencase.Mount,
+		reconcileintent.Mount,
 		revokeauthority.Mount,
 		showaso.Mount,
 		showclinicalrecord.Mount,

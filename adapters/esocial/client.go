@@ -14,6 +14,8 @@ type TransmitRequest = esocial.TransmitRequest
 type TransmitResult = esocial.TransmitResult
 type PollResult = esocial.PollResult
 type Client = esocial.Client
+type ReconcileRequest = esocial.ReconcileRequest
+type ReconcileResponse = esocial.ReconcileResponse
 
 // SyntheticClient is a deterministic, in-memory adapter for tests and development.
 type SyntheticClient struct {
@@ -88,4 +90,36 @@ func (c *SyntheticClient) Transmissions() []TransmitRequest {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	return append([]TransmitRequest(nil), c.transmissions...)
+}
+
+func (c *SyntheticClient) ReconcileAttempt(ctx context.Context, req ReconcileRequest) (ReconcileResponse, error) {
+	if err := ctx.Err(); err != nil {
+		return ReconcileResponse{}, err
+	}
+	if req.Key == "" || req.FilingID == "" {
+		return ReconcileResponse{}, errors.New("key and filing ID are required")
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	ref := c.keys[req.Key]
+	if ref == "" {
+		return ReconcileResponse{Outcome: "authoritative-non-receipt"}, nil
+	}
+	if c.requests[req.Key].FilingID != req.FilingID {
+		return ReconcileResponse{}, errors.New("key belongs to another filing")
+	}
+	result := ReconcileResponse{ProtocolRef: ref}
+	switch c.protocols[ref] {
+	case "pending":
+		result.Outcome = "found-protocol"
+	case "accepted":
+		result.Outcome = "found-acceptance"
+		result.ReceiptRef = ref
+	case "rejected":
+		result.Outcome = "found-rejection"
+		result.RejectionRef = ref
+	default:
+		return ReconcileResponse{}, errors.New("invalid protocol status")
+	}
+	return result, nil
 }

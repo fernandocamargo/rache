@@ -77,7 +77,7 @@ func TestDispatchFilingFlow(t *testing.T) {
 	}
 	clock := platform.WallClock{}
 	grants := map[string][]string{"flow": {"write"}}
-	identities := fake.Tokens{"a": {UserID: "rep-a", Tenant: "flow", Grants: grants}, "b": {UserID: "rep-b", Tenant: "flow", Grants: grants}, "admin": {UserID: "admin", Tenant: "flow", Roles: []string{"authority_admin"}, Grants: grants, AuthMethods: []string{"pwd", "otp"}, AuthTime: clock.Now()}}
+	identities := fake.Tokens{"a": {UserID: "rep-a", Tenant: "flow", Grants: grants}, "b": {UserID: "rep-b", Tenant: "flow", Roles: []string{"operator"}, Grants: grants}, "admin": {UserID: "admin", Tenant: "flow", Roles: []string{"authority_admin"}, Grants: grants, AuthMethods: []string{"pwd", "otp"}, AuthTime: clock.Now()}}
 	jobs := &gatedFlowJobs{Jobs: postgres.NewWorkerJobs(pool, river.Config{TestOnly: true, LeaderElectionDisabled: true}), attempts: make(chan flowAttempt, 2)}
 	allowPoll := make(chan struct{})
 	deps := platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: clock, Logger: &fake.Logger{}, Tokens: identities, AccessAuditor: postgres.NewAccessAuditor(pool), Queue: &fake.Queue{Topics: map[string]bool{"sst.filing.lifecycle": true}}, Flows: postgres.Flows{}, Jobs: jobs, Deployment: platform.Deployment{Region: "one", Intervals: map[string]time.Duration{"dispatch-filing.sweep": time.Hour, "dispatch-filing.poll": time.Second}}}
@@ -152,6 +152,12 @@ func TestDispatchFilingFlow(t *testing.T) {
 	}
 	result := request("POST", "/filings/filing-a/dispatch", "a", "flow-a", http.StatusAccepted)
 	a := nextAttempt()
+	runA := result["id"].(string)
+	request("POST", "/filing-dispatches/"+runA+"/reconcile", "a", "denied", http.StatusForbidden)
+	nonReceipt := request("POST", "/filing-dispatches/"+runA+"/reconcile", "b", "reconcile-a", http.StatusOK)
+	if nonReceipt["outcome"] != "authoritative-non-receipt" {
+		t.Fatalf("non receipt: %v", nonReceipt)
+	}
 	request("POST", "/authority-grants/grant-a/revoke", "admin", "revoke-a", http.StatusOK)
 	if err := finish(a); err == nil {
 		t.Fatal("revoked dispatch succeeded")
@@ -168,7 +174,7 @@ func TestDispatchFilingFlow(t *testing.T) {
 		t.Fatalf("missing run ID: %v", result)
 	}
 	request("GET", "/filing-dispatches/"+runID, "a", "", http.StatusForbidden)
-	request("POST", "/filings/filing-b/dispatch", "b", "flow-b", http.StatusAccepted)
+	resultB := request("POST", "/filings/filing-b/dispatch", "b", "flow-b", http.StatusAccepted)
 	b := nextAttempt()
 	if err := finish(b); err != nil {
 		t.Fatalf("dispatch: %v", err)
@@ -176,9 +182,23 @@ func TestDispatchFilingFlow(t *testing.T) {
 	if client.TransmitCalls() != 1 {
 		t.Fatalf("transmit calls: %d", client.TransmitCalls())
 	}
+	runB := resultB["id"].(string)
+	reconcile := func(key, want string) {
+		t.Helper()
+		got := request("POST", "/filing-dispatches/"+runB+"/reconcile", "b", key, http.StatusOK)
+		if got["outcome"] != want || got["protocol_ref"] != "synthetic-1" {
+			t.Fatalf("reconciliation: %v", got)
+		}
+	}
+	reconcile("reconcile-pending", "found-protocol")
+	if err := client.SetProtocolStatus("synthetic-1", "rejected"); err != nil {
+		t.Fatal(err)
+	}
+	reconcile("reconcile-rejected", "found-rejection")
 	if err := client.SetProtocolStatus("synthetic-1", "accepted"); err != nil {
 		t.Fatal(err)
 	}
+	reconcile("reconcile-accepted", "found-acceptance")
 	close(allowPoll)
 	deadline, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
