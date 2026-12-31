@@ -19,6 +19,7 @@ func Mount(runtime *factory.Runtime, service *factory.Service, services app.Serv
 		Roles:                nil,
 		Permission:           "read",
 		ReadOnly:             true,
+		DenyDelegated:        true,
 		DenyAgents:           true,
 		AccessAudit:          true,
 		AccessAuditMandatory: true,

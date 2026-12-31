@@ -5,6 +5,7 @@ package revokeauthority
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"github.com/everything-dies/mechanization-takes-command/factory"
 	"github.com/everything-dies/mechanization-takes-command/platform"
@@ -14,12 +15,15 @@ import (
 // Mount adds the feature to a service.
 func Mount(runtime *factory.Runtime, service *factory.Service, services app.Services) error {
 	return factory.Serve(runtime, service, factory.Endpoint[Input, struct{}, Output]{
-		Name:       "revoke-authority",
-		Route:      "POST /authority-grants/{id}/revoke",
-		Roles:      nil,
-		Permission: "write",
-		Idempotent: true,
-		Same:       Same,
+		Name:          "revoke-authority",
+		Route:         "POST /authority-grants/{id}/revoke",
+		Roles:         nil,
+		Permission:    "write",
+		Idempotent:    true,
+		Same:          Same,
+		DenyDelegated: true,
+		RequireMFA:    true,
+		MaxAuthAge:    900 * time.Second,
 		Bind: func(input *Input, request *http.Request) error {
 			input.ID = factory.Text(request, "id", "")
 			return nil

@@ -71,19 +71,21 @@ func TestScenarioS1AuthorityRevocationAndClassification(t *testing.T) {
 	if err := admin.QueryRow(ctx, `SELECT count(*) FROM pg_class WHERE oid IN ('public.sst_cases'::regclass, 'public.authority_grants'::regclass, 'public.esocial_filings'::regclass, 'public.aso_certificates'::regclass) AND relrowsecurity AND relforcerowsecurity`).Scan(&forced); err != nil || forced != 4 {
 		t.Fatalf("FORCE RLS: %d tables, error %v", forced, err)
 	}
+	clock := fake.NewControlledClock()
 	grants := map[string][]string{"s1": {"write"}}
 	identities := fake.Tokens{
 		"physician-token": {UserID: "dr-silva", Tenant: "s1", Roles: []string{"physician", "operator"}, Grants: grants},
 		"agent-token":     {UserID: "agent-user", AgentID: "bot-01", OwnerID: "owner-01", Tenant: "s1", Roles: []string{"physician", "operator"}, Grants: grants},
 		"rep-token":       {UserID: "rep-almeida", Tenant: "s1", Roles: []string{"representative", "operator"}, Grants: grants},
 		"worker-token":    {UserID: "worker-costa", Tenant: "s1", Roles: []string{"worker"}, Grants: grants},
-		"admin-token":     {UserID: "admin-synthetic", Tenant: "s1", Roles: []string{"authority_admin"}, Grants: grants},
+		"admin-token":     {UserID: "admin-synthetic", Tenant: "s1", Roles: []string{"authority_admin"}, Grants: grants, AuthMethods: []string{"pwd", "otp"}, AuthTime: clock.Now()},
+		"admin-no-mfa":    {UserID: "admin-synthetic", Tenant: "s1", Roles: []string{"authority_admin"}, Grants: grants, AuthMethods: []string{"pwd"}, AuthTime: clock.Now()},
 	}
 	agents := postgres.NewAgents(pool)
 	if err := agents.Upsert(ctx, platform.AgentCredentials{ID: "bot-01", OwnerID: "owner-01", Tenant: "s1", Roles: []string{"physician", "operator"}, Grants: grants, Active: true}); err != nil {
 		t.Fatal(err)
 	}
-	deps := platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: fake.NewControlledClock(), Logger: &fake.Logger{}, Tokens: identities, Agents: agents, AccessAuditor: postgres.NewAccessAuditor(pool), Queue: &fake.Queue{Topics: map[string]bool{"sst.filing.lifecycle": true}}, Flows: postgres.Flows{}, Jobs: postgres.NewWorkerJobs(pool, river.Config{TestOnly: true, LeaderElectionDisabled: true}), Schedules: postgres.NewScheduleStore(pool), Deployment: platform.Deployment{Region: "one", Intervals: map[string]time.Duration{"dispatch-filing.sweep": time.Hour, "dispatch-filing.poll": time.Hour}}}
+	deps := platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: clock, Logger: &fake.Logger{}, Tokens: identities, Agents: agents, AccessAuditor: postgres.NewAccessAuditor(pool), Queue: &fake.Queue{Topics: map[string]bool{"sst.filing.lifecycle": true}}, Flows: postgres.Flows{}, Jobs: postgres.NewWorkerJobs(pool, river.Config{TestOnly: true, LeaderElectionDisabled: true}), Schedules: postgres.NewScheduleStore(pool), Deployment: platform.Deployment{Region: "one", Intervals: map[string]time.Duration{"dispatch-filing.sweep": time.Hour, "dispatch-filing.poll": time.Hour}}}
 	deps.Tenants = postgres.NewTenants(pool, deps.Deployment)
 	svc, err := service.NewService(deps)
 	if err != nil {
@@ -172,6 +174,10 @@ func TestScenarioS1AuthorityRevocationAndClassification(t *testing.T) {
 	filingID := requireID(result)
 	if result["status"] != "queued" || result["grant_id"] != grantID || result["case_id"] != caseID || result["event_code"] != "S-2220" {
 		t.Fatalf("filing: %v", result)
+	}
+	result = request("POST", "/authority-grants/"+grantID+"/revoke", "admin-no-mfa", `{}`, "revoke-s1-key", 403)
+	if result["code"] != "step_up_required" {
+		t.Fatalf("expected step-up requirement: %v", result)
 	}
 	request("POST", "/authority-grants/"+grantID+"/revoke", "admin-token", `{}`, "revoke-s1-key", 200)
 	var grantStatus, filingStatus string

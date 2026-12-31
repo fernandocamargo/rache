@@ -75,11 +75,12 @@ func TestDispatchFilingFlow(t *testing.T) {
 	if err := admin.QueryRow(ctx, `SELECT current_setting('server_version_num')::int`).Scan(&pgVersion); err != nil || pgVersion/10000 != 17 {
 		t.Fatalf("PostgreSQL 17 required: %d %v", pgVersion, err)
 	}
+	clock := platform.WallClock{}
 	grants := map[string][]string{"flow": {"write"}}
-	identities := fake.Tokens{"a": {UserID: "rep-a", Tenant: "flow", Grants: grants}, "b": {UserID: "rep-b", Tenant: "flow", Grants: grants}, "admin": {UserID: "admin", Tenant: "flow", Roles: []string{"authority_admin"}, Grants: grants}}
+	identities := fake.Tokens{"a": {UserID: "rep-a", Tenant: "flow", Grants: grants}, "b": {UserID: "rep-b", Tenant: "flow", Grants: grants}, "admin": {UserID: "admin", Tenant: "flow", Roles: []string{"authority_admin"}, Grants: grants, AuthMethods: []string{"pwd", "otp"}, AuthTime: clock.Now()}}
 	jobs := &gatedFlowJobs{Jobs: postgres.NewWorkerJobs(pool, river.Config{TestOnly: true, LeaderElectionDisabled: true}), attempts: make(chan flowAttempt, 2)}
 	allowPoll := make(chan struct{})
-	deps := platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: platform.WallClock{}, Logger: &fake.Logger{}, Tokens: identities, AccessAuditor: postgres.NewAccessAuditor(pool), Queue: &fake.Queue{Topics: map[string]bool{"sst.filing.lifecycle": true}}, Flows: postgres.Flows{}, Jobs: jobs, Deployment: platform.Deployment{Region: "one", Intervals: map[string]time.Duration{"dispatch-filing.sweep": time.Hour, "dispatch-filing.poll": time.Second}}}
+	deps := platform.Dependencies{Store: postgres.New(pool, postgres.WithMigrations(os.DirFS("store/migrations"))), Clock: clock, Logger: &fake.Logger{}, Tokens: identities, AccessAuditor: postgres.NewAccessAuditor(pool), Queue: &fake.Queue{Topics: map[string]bool{"sst.filing.lifecycle": true}}, Flows: postgres.Flows{}, Jobs: jobs, Deployment: platform.Deployment{Region: "one", Intervals: map[string]time.Duration{"dispatch-filing.sweep": time.Hour, "dispatch-filing.poll": time.Second}}}
 	deps.Tenants = postgres.NewTenants(pool, deps.Deployment)
 	deps.Schedules = gatedFlowSchedule{ScheduleStore: postgres.NewScheduleStore(pool), release: allowPoll}
 	client := &esocial.SyntheticClient{}

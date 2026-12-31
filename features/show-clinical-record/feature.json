@@ -12,5 +12,6 @@
     "commercial",
     "health_conclusion",
     "clinical_detail"
-  ]
+  ],
+  "denyDelegated": true
 }
