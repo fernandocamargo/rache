@@ -1,0 +1,14 @@
+rache_ecosystem_test.go
+  h_c82b19fdcb9818 315-317,319
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f61b671b283aa0ac04c043c236229c455d5838b6",
+  "prompts": {},
+  "humans": {
+    "h_c82b19fdcb9818": {
+      "author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
