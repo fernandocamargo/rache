@@ -1,0 +1,84 @@
+rache_flow_test.go
+  s_25bc3e561bfa7e::t_b747f1e4c8a854 80,155-160,177,185-197,201
+lib/ledger/ledger_test.go
+  s_5018a6a9dd353a::t_148d949424db78 1-2,7-36,48-49
+  s_5018a6a9dd353a::t_4ea2211d3e8f38 3-6,37-47
+rache_s1_test.go
+  s_5018a6a9dd353a::t_6b3ade0a827a69 64,77,176-186
+features/escalate-filing/feature.json
+  s_5018a6a9dd353a::t_ba87b14b6badc2 1-11
+features/escalate-filing/contracts.go
+  s_5018a6a9dd353a::t_71ca81b6931d79 1,6,10,13-21,24-26,29-32,35,37-46
+  s_5018a6a9dd353a::t_ba87b14b6badc2 2-5,7-9,11-12,22-23,27-28,33-34,36,47
+README.md
+  s_5018a6a9dd353a::t_77e6f9648d7cc0 9
+  s_5018a6a9dd353a::t_4118a62e089287 10-12
+  s_25bc3e561bfa7e::t_23728adaa55886 14
+  s_25bc3e561bfa7e::t_127418183ead6b 13
+features/reconcile-intent/contracts.go
+  s_25bc3e561bfa7e::t_c8843b4b3b2bf0 1-36,38-66
+  s_25bc3e561bfa7e::t_23728adaa55886 37
+services/esocial/client.go
+  s_25bc3e561bfa7e::t_9cb551b857e7db 15,17-19,23-25,29
+  s_25bc3e561bfa7e::t_c8843b4b3b2bf0 16,20-22
+journeys/delegated-filing/2.0.0/journey.json
+  s_25bc3e561bfa7e::t_e24713e1cc65e8 1-105,109-167,171-172
+  s_25bc3e561bfa7e::t_0ed259522b2e4a 106-108,168-170
+lib/rules/rules.go
+  s_5018a6a9dd353a::t_13457c0aba64f7 1-53
+features/reconcile-intent/feature.json
+  s_25bc3e561bfa7e::t_c8843b4b3b2bf0 1-14,16-19
+  s_25bc3e561bfa7e::t_00272ddb7cd8ca 15
+adapters/esocial/client_test.go
+  s_25bc3e561bfa7e::t_3b351adedb63c5 33-74
+features/escalate-filing/zz_generated.go
+  s_5018a6a9dd353a::t_71ca81b6931d79 7,26-31
+  s_5018a6a9dd353a::t_ba87b14b6badc2 1-6,8-25,32-41
+lib/ledger/ledger.go
+  s_5018a6a9dd353a::t_13457c0aba64f7 1-7,9-34,36-40,42-109
+  s_5018a6a9dd353a::t_804457388ea326 8,35,41
+lib/custody/custody_test.go
+  s_5018a6a9dd353a::t_148d949424db78 1-33
+adapters/esocial/client.go
+  s_25bc3e561bfa7e::t_9cb551b857e7db 17-18,94-95,102-104,111-112,123-124
+  s_25bc3e561bfa7e::t_c8843b4b3b2bf0 96-101,105-110,113-122
+  s_25bc3e561bfa7e::t_0e65752687819b 125
+service/zz_generated.go
+  s_25bc3e561bfa7e::t_2857df61ca38f1 15,40
+  s_5018a6a9dd353a::t_71ca81b6931d79 12,37
+lib/custody/custody.go
+  s_5018a6a9dd353a::t_13457c0aba64f7 1-23,25-42,45-53,55,57-64,66-78,88
+  s_5018a6a9dd353a::t_148d949424db78 24,43-44,54,56,65,79-87
+lib/rules/rules_test.go
+  s_5018a6a9dd353a::t_148d949424db78 1-33
+app/zz_services.go
+  s_25bc3e561bfa7e::t_707adf89156dd2 108-119
+features/reconcile-intent/zz_generated.go
+  s_25bc3e561bfa7e::t_ef9c2e49914c2f 1-44
+rache_r2_test.go
+  s_25bc3e561bfa7e::t_269ba785f0f314 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c8c2b17cd0b694bc88b491bf3b81fa0d737c9724",
+  "prompts": {},
+  "sessions": {
+    "s_25bc3e561bfa7e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cbbb-2902-7880-b8e9-296291a0934e",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    },
+    "s_5018a6a9dd353a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb64-c830-75f0-8ccf-b606a2c681c2",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Fernando Camargo <camargodelbuono@gmail.com>"
+    }
+  }
+}
