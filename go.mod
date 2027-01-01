@@ -3,12 +3,14 @@ module github.com/fernandocamargo/rache
 go 1.27.5
 
 require (
-	github.com/everything-dies/mechanization-takes-command v0.17.0
+	github.com/everything-dies/mechanization-takes-command v0.17.2
 	github.com/everything-dies/mtc-approvals v0.1.2
 	github.com/everything-dies/mtc-auth v0.1.3
+	github.com/everything-dies/mtc-guard v0.1.1
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/riverqueue/river v0.51.2
+	go.opentelemetry.io/otel/metric v1.48.0
 )
 
 require (
@@ -143,7 +145,6 @@ require (
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
 	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
-	go.opentelemetry.io/otel/metric v1.48.0 // indirect
 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
 	go.opentelemetry.io/otel/sdk/metric v1.47.0 // indirect
 	go.opentelemetry.io/otel/trace v1.48.0 // indirect
